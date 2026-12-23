@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Salon Relook | Luxury Hair Salon in Jeddah',
-  description: "Jeddah's premier women-owned luxury hair salon. 4.7★ from 1,822+ reviews. Expert coloring, highlights, collagen treatments & blow drying.",
+  title: 'Velmora Salon | Concept demo',
+  description: "Bilingual hair salon landing page. A concept demo by Hatem Mohamed, not a real business.",
+  robots: { index: false },
 }
 
 export default function RootLayout({

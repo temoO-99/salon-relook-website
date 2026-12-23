@@ -21,7 +21,6 @@ import {
   Scissors,
   Award,
   Gem,
-  MapPinned,
 } from "lucide-react";
 
 type Lang = "en" | "ar";
@@ -68,7 +67,7 @@ export default function Home() {
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent">("idle");
 
   useEffect(() => {
-    const saved = localStorage.getItem("salon-relook-lang") as Lang | null;
+    const saved = localStorage.getItem("velmora-lang") as Lang | null;
     const browser = navigator.language.startsWith("ar") ? "ar" : "en";
     const initial = saved || browser;
     setLang(initial);
@@ -93,7 +92,7 @@ export default function Home() {
     const next = lang === "en" ? "ar" : "en";
     setLang(next);
     setIsRTL(next === "ar");
-    localStorage.setItem("salon-relook-lang", next);
+    localStorage.setItem("velmora-lang", next);
   };
 
   const toggleFaq = (index: number) => {
@@ -112,60 +111,12 @@ export default function Home() {
     }, 1500);
   };
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "HairSalon",
-    name: "Salon Relook",
-    "name:ar": "صالون ريلوك",
-    image: "https://salonrelook.com/og-image.jpg",
-    "@id": "https://salonrelook.com",
-    url: "https://salonrelook.com",
-    telephone: "+966-50-488-8945",
-    priceRange: "$$$$",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Yahya al mushairyqui, Al Andalus, Al Khayat Center 2",
-      addressLocality: "Jeddah",
-      addressRegion: "Makkah",
-      postalCode: "23321",
-      addressCountry: "SA",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 21.5433,
-      longitude: 39.1728,
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "13:00",
-        closes: "22:00",
-      },
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.7",
-      reviewCount: "1822",
-      bestRating: "5",
-      worstRating: "1",
-    },
-    servesCuisine: "Hair Care & Beauty",
-    additionalProperty: [
-      {
-        "@type": "PropertyValue",
-        name: "Ownership",
-        value: "Women-owned",
-      },
-    ],
-  };
-
   return (
     <div dir={isRTL ? "rtl" : "ltr"} lang={lang} className="bg-[#FAF7F2] text-[#2C1810] font-sans antialiased overflow-x-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] whitespace-nowrap rounded-full bg-[#2C1810] px-4 py-2 text-xs font-medium text-white shadow-lg ring-1 ring-white/20">
+        {isRTL ? "موقع تجريبي وليس نشاطاً حقيقياً" : "Concept demo, not a real business"}
+      </div>
+
 
       {/* Navigation */}
       <motion.nav
@@ -178,10 +129,10 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
           <a href="#" className="flex items-center gap-2 no-underline text-[#2C1810]">
             <div className="w-10 h-10 bg-gradient-to-br from-[#B76E79] to-[#8E4A55] rounded-xl flex items-center justify-center text-white text-xl font-bold">
-              R
+              V
             </div>
-            <span className={`text-2xl font-bold tracking-tight ${isRTL ? "hidden" : "block"}`}>Salon Relook</span>
-            <span className={`text-2xl font-bold tracking-tight ${isRTL ? "block" : "hidden"}`}>صالون ريلوك</span>
+            <span className={`text-2xl font-bold tracking-tight ${isRTL ? "hidden" : "block"}`}>Velmora Salon</span>
+            <span className={`text-2xl font-bold tracking-tight ${isRTL ? "block" : "hidden"}`}>صالون فيلمورا</span>
           </a>
 
           <ul className="hidden lg:flex items-center gap-10 list-none">
@@ -226,7 +177,7 @@ export default function Home() {
             </div>
 
             <a
-              href="tel:+966504888945"
+              href="#contact"
               className="hidden lg:inline-flex bg-gradient-to-br from-[#B76E79] to-[#8E4A55] text-white px-7 py-3 rounded-full font-semibold text-sm shadow-[0_4px_15px_rgba(183,110,121,0.3)] hover:shadow-[0_8px_25px_rgba(183,110,121,0.4)] hover:-translate-y-0.5 transition-all duration-400 no-underline"
             >
               <span className={isRTL ? "hidden" : "inline"}>Book Now</span>
@@ -272,7 +223,7 @@ export default function Home() {
               </a>
             ))}
             <a
-              href="tel:+966504888945"
+              href="#contact"
               onClick={() => setMobileOpen(false)}
               className="bg-gradient-to-br from-[#B76E79] to-[#8E4A55] text-white px-7 py-4 rounded-full font-semibold text-center no-underline mt-4"
             >
@@ -294,13 +245,8 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10 w-full">
           <motion.div {...fadeInUp}>
             <div className="inline-flex items-center gap-2 bg-[rgba(183,110,121,0.1)] text-[#8E4A55] px-5 py-2 rounded-full text-sm font-semibold mb-6 border border-[rgba(183,110,121,0.15)]">
-              <span className="flex text-[#C9A961]">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-[#C9A961]" />
-                ))}
-              </span>
-              <span className={isRTL ? "hidden" : "inline"}>4.7 from 1,822+ Reviews</span>
-              <span className={isRTL ? "inline" : "hidden"}>٤.٧ من أكثر من ١٨٢٢ تقييم</span>
+              <span className={isRTL ? "hidden" : "inline"}>Color, care & styling</span>
+              <span className={isRTL ? "inline" : "hidden"}>ألوان وعناية وتسريح</span>
             </div>
 
             <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.1] tracking-tight mb-6">
@@ -314,25 +260,23 @@ export default function Home() {
 
             <p className="text-lg text-[#6B5B54] max-w-[520px] mb-10 leading-relaxed">
               <span className={isRTL ? "hidden" : "block"}>
-                Jeddah&apos;s premier women-owned luxury hair salon. Expert coloring, highlights, collagen treatments & blow drying — crafted by artists like Madam Hosnaa and Hanaa.
+                Jeddah&apos;s premier women-owned luxury hair salon. Expert coloring, highlights, collagen treatments & blow drying — crafted by a team of color and styling specialists.
               </span>
               <span className={isRTL ? "block" : "hidden"}>
-                صالون الشعر الفاخر المملوك للنساء في جدة. صبغات احترافية، هايلايت، علاجات الكولاجين والتسريحات — بأيدي فنانات مثل مدام حسناء وهناء.
+                صالون الشعر الفاخر المملوك للنساء في جدة. صبغات احترافية، هايلايت، علاجات الكولاجين والتسريحات — بأيدي فريق من متخصصات الألوان والتسريح.
               </span>
             </p>
 
             <div className="flex flex-wrap gap-4">
               <a
-                href="https://wa.me/966504888945"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#contact"
                 className="inline-flex items-center gap-2 bg-gradient-to-br from-[#B76E79] to-[#8E4A55] text-white px-9 py-4 rounded-full font-semibold shadow-[0_8px_30px_rgba(183,110,121,0.35)] hover:shadow-[0_12px_40px_rgba(183,110,121,0.45)] hover:-translate-y-1 transition-all duration-400 no-underline"
               >
                 <span className={isRTL ? "hidden" : "inline"}>Book via WhatsApp</span>
                 <span className={isRTL ? "inline" : "hidden"}>احجزي عبر الواتساب</span>
               </a>
               <a
-                href="tel:+966504888945"
+                href="#contact"
                 className="inline-flex items-center gap-2 bg-white text-[#2C1810] px-9 py-4 rounded-full font-semibold border-2 border-[#E8E0D8] hover:border-[#B76E79] hover:text-[#B76E79] hover:-translate-y-1 transition-all duration-400 no-underline"
               >
                 <span className={isRTL ? "hidden" : "inline"}>Call Now</span>
@@ -344,7 +288,7 @@ export default function Home() {
               {[
                 { icon: Award, en: "Women-Owned", enSub: "Business", ar: "مملوك", arSub: "للنساء" },
                 { icon: Gem, en: "Premium", enSub: "Experience", ar: "تجربة", arSub: "فاخرة" },
-                { icon: MapPin, en: "Al Andalus", enSub: "Jeddah", ar: "الأندلس", arSub: "جدة" },
+                { icon: MapPin, en: "Central", enSub: "Jeddah", ar: "وسط", arSub: "جدة" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <div className="w-9 h-9 bg-white rounded-[10px] flex items-center justify-center shadow-[0_1px_2px_rgba(44,24,16,0.04)]">
@@ -370,7 +314,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(44,24,16,0.4)] z-10 pointer-events-none" />
               <img
                 src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&h=1000&fit=crop"
-                alt="Salon Relook - Luxury Hair Salon Interior"
+                alt="Velmora Salon - Luxury Hair Salon Interior"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -379,17 +323,12 @@ export default function Home() {
               {...floatAnimation}
               className={`absolute bottom-[60px] ${isRTL ? "right-[-30px]" : "left-[-30px]"} bg-white p-4 rounded-2xl shadow-[0_12px_40px_rgba(44,24,16,0.12)] z-20`}
             >
-              <div className="flex text-[#C9A961] mb-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-[#C9A961]" />
-                ))}
-              </div>
               <div className="text-sm text-[#6B5B54] font-medium">
                 <span className={isRTL ? "hidden" : "block"}>
-                  <strong className="text-[#2C1810] text-lg block">1,822+</strong>Happy Clients
+                  <strong className="text-[#2C1810] text-lg block">Color Studio</strong>Highlights & balayage
                 </span>
                 <span className={isRTL ? "block" : "hidden"}>
-                  <strong className="text-[#2C1810] text-lg block">١٨٢٢+</strong>عميلة سعيدة
+                  <strong className="text-[#2C1810] text-lg block">استوديو الألوان</strong>هايلايت وبالياج
                 </span>
               </div>
             </motion.div>
@@ -399,17 +338,12 @@ export default function Home() {
               transition={{ ...floatAnimation.transition, delay: 1 }}
               className={`absolute top-[40px] ${isRTL ? "left-[-20px]" : "right-[-20px]"} bg-white p-4 rounded-2xl shadow-[0_12px_40px_rgba(44,24,16,0.12)] z-20`}
             >
-              <div className="flex text-[#C9A961] mb-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-[#C9A961]" />
-                ))}
-              </div>
               <div className="text-sm text-[#6B5B54] font-medium">
                 <span className={isRTL ? "hidden" : "block"}>
-                  <strong className="text-[#2C1810] text-lg block">4.7/5</strong>Google Rating
+                  <strong className="text-[#2C1810] text-lg block">Hair Care</strong>Collagen & keratin
                 </span>
                 <span className={isRTL ? "block" : "hidden"}>
-                  <strong className="text-[#2C1810] text-lg block">٤.٧/٥</strong>تقييم جوجل
+                  <strong className="text-[#2C1810] text-lg block">العناية بالشعر</strong>كولاجين وكيراتين
                 </span>
               </div>
             </motion.div>
@@ -429,35 +363,27 @@ export default function Home() {
           >
             {[
               {
-                stars: true,
-                number: "4.7",
-                en: "Average Rating",
-                ar: "متوسط التقييم",
+                number: "6",
+                en: "Signature Services",
+                ar: "خدمات مميزة",
               },
               {
-                number: "1,822+",
-                en: "Google Reviews",
-                ar: "تقييمات جوجل",
+                number: "5",
+                en: "Days a Week",
+                ar: "أيام في الأسبوع",
               },
               {
-                number: "500+",
-                en: "Hair Dye Clients",
-                ar: "عميلات صبغة",
+                number: "22:00",
+                en: "Open Late",
+                ar: "مفتوح حتى المساء",
               },
               {
-                number: "10+",
-                en: "Years of Excellence",
-                ar: "سنوات من التميز",
+                number: "2",
+                en: "Languages Spoken",
+                ar: "لغتان: العربية والإنجليزية",
               },
             ].map((item, i) => (
               <motion.div key={i} variants={staggerItem} className="text-center p-6">
-                {item.stars && (
-                  <div className="flex justify-center text-[#C9A961] mb-2">
-                    {[...Array(5)].map((_, j) => (
-                      <Star key={j} className="w-5 h-5 fill-[#C9A961]" />
-                    ))}
-                  </div>
-                )}
                 <div className="text-5xl font-bold bg-gradient-to-r from-[#C9A961] to-[#E8D5A3] bg-clip-text text-transparent leading-none mb-2">
                   {item.number}
                 </div>
@@ -483,7 +409,7 @@ export default function Home() {
               />
               <img
                 src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=900&fit=crop"
-                alt="Salon Relook Team"
+                alt="Velmora Salon Team"
                 className="w-full rounded-[24px] shadow-[0_12px_40px_rgba(44,24,16,0.12)]"
               />
             </motion.div>
@@ -499,18 +425,18 @@ export default function Home() {
               </h3>
               <p className="text-[#6B5B54] text-[1.05rem] leading-[1.8] mb-5">
                 <span className={isRTL ? "hidden" : "block"}>
-                  Nestled in the heart of Al Andalus, Jeddah, Salon Relook is more than a hair salon — it is a sanctuary where transformation happens. As a proud women-owned business, we have spent over a decade perfecting the art of hair coloring, highlights, and restorative treatments.
+                  Set in the heart of Jeddah, Velmora Salon is more than a hair salon — it is a sanctuary where transformation happens. As a proud women-owned business, we are devoted to the art of hair coloring, highlights, and restorative treatments.
                 </span>
                 <span className={isRTL ? "block" : "hidden"}>
-                  في قلب حي الأندلس بجدة، صالون ريلوك ليس مجرد صالون شعر — بل هو ملاذ يحدث فيه التحول. كمؤسسة فاخرة مملوكة للنساء، أمضينا أكثر من عقد في إتقان فن الصبغات، الهايلايت، والعلاجات التجميلية.
+                  في قلب جدة، صالون فيلمورا ليس مجرد صالون شعر — بل هو ملاذ يحدث فيه التحول. كمؤسسة فاخرة مملوكة للنساء، نكرّس جهدنا لفن الصبغات، الهايلايت، والعلاجات التجميلية.
                 </span>
               </p>
               <p className="text-[#6B5B54] text-[1.05rem] leading-[1.8] mb-8">
                 <span className={isRTL ? "hidden" : "block"}>
-                  Our team, led by the legendary Madam Hosnaa — whose hands &quot;work like silk&quot; — and color specialist Hanaa, who achieves miracles even on the darkest hair, brings together artistry and technical mastery that keeps our clients returning, visit after visit.
+                  Our team of senior stylists and color specialists brings together artistry and technical mastery that keeps our clients returning, visit after visit.
                 </span>
                 <span className={isRTL ? "block" : "hidden"}>
-                  فريقنا بقيادة الأسطورة مدام حسناء — التي &quot;تعمل يداها كالحرير&quot; — ومتخصصة الألوان هناء، التي تُنجز معجزات حتى على أغمق الشعور، يجمع بين الفن والإتقان التقني الذي يجعل عملائنا يعودون زيارة بعد زيارة.
+                  فريقنا من كبيرات المصففات ومتخصصات الألوان يجمع بين الفن والإتقان التقني الذي يجعل عملائنا يعودون زيارة بعد زيارة.
                 </span>
               </p>
 
@@ -572,11 +498,11 @@ export default function Home() {
                 en: "Expert Hair Coloring",
                 ar: "صبغ الشعر الاحترافي",
                 enDesc:
-                  "Full color transformations, root touch-ups, and balayage by specialists who understand every shade and tone. Hanaa works magic even on the darkest hair.",
+                  "Full color transformations, root touch-ups, and balayage by specialists who understand every shade and tone, including the darkest hair.",
                 arDesc:
-                  "تحولات لونية كاملة، تغطية الجذور، وبالياج من متخصصات يفهمنا كل درجة ولون. هناء تُنجز معجزات حتى على أغمق الشعور.",
-                enTag: "528+ Happy Clients",
-                arTag: "٥٢٨+ عميلة سعيدة",
+                  "تحولات لونية كاملة، تغطية الجذور، وبالياج من متخصصات يفهمنا كل درجة ولون، حتى على أغمق الشعور.",
+                enTag: "Color Specialists",
+                arTag: "متخصصات ألوان",
               },
               {
                 icon: Sparkles,
@@ -605,27 +531,27 @@ export default function Home() {
                 en: "Blow Dry & Styling",
                 ar: "تسريحات الشعر",
                 enDesc:
-                  "From sleek and polished to voluminous waves — Sameera and our styling team create the perfect finish for every occasion.",
+                  "From sleek and polished to voluminous waves — our styling team creates the perfect finish for every occasion.",
                 arDesc:
-                  "من الأنيق واللامع إلى المموج والمنفوش — سميرة وفريق التسريح لدينا يُنجزون اللمسة المثالية لكل مناسبة.",
-                enTag: "Sameera's Specialty",
-                arTag: "تخصص سميرة",
+                  "من الأنيق واللامع إلى المموج والمنفوش — فريق التسريح لدينا يُنجز اللمسة المثالية لكل مناسبة.",
+                enTag: "Every Occasion",
+                arTag: "لكل مناسبة",
               },
               {
                 icon: Scissors,
                 en: "Elegant Hair Treatments",
                 ar: "علاجات الشعر الأنيقة",
                 enDesc:
-                  "Keratin, protein masks, and scalp therapies designed to nourish from root to tip. Experience the 95+ five-star treatment reviews.",
+                  "Keratin, protein masks, and scalp therapies designed to nourish from root to tip. Matched to your hair type.",
                 arDesc:
-                  "كيراتين، أقنعة بروتين، وعلاجات فروة الرأس المصممة للتغذية من الجذور حتى الأطراف. جربي ما حظي بأكثر من ٩٥ تقييم خمس نجوم.",
-                enTag: "95+ Reviews",
-                arTag: "٩٥+ تقييم",
+                  "كيراتين، أقنعة بروتين، وعلاجات فروة الرأس المصممة للتغذية من الجذور حتى الأطراف. علاج يناسب نوع شعرك.",
+                enTag: "Repair & Shine",
+                arTag: "ترميم ولمعان",
               },
               {
                 icon: Coffee,
-                en: "The Relook Experience",
-                ar: "تجربة ريلوك",
+                en: "The Velmora Experience",
+                ar: "تجربة فيلمورا",
                 enDesc:
                   "Complimentary Turkish coffee, a warm welcome from our cheerful staff, and an atmosphere designed for relaxation and renewal.",
                 arDesc:
@@ -666,19 +592,19 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-6">
           <motion.div {...fadeInUp} className="max-w-[640px] mx-auto text-center mb-16">
             <div className="inline-block text-[#B76E79] font-semibold text-sm uppercase tracking-[2px] mb-4">
-              <span className={isRTL ? "hidden" : "inline"}>Why Relook</span>
-              <span className={isRTL ? "inline" : "hidden"}>لماذا ريلوك</span>
+              <span className={isRTL ? "hidden" : "inline"}>Why Velmora</span>
+              <span className={isRTL ? "inline" : "hidden"}>لماذا فيلمورا</span>
             </div>
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold text-[#2C1810] leading-tight mb-5">
-              <span className={isRTL ? "hidden" : "block"}>The Relook Difference</span>
-              <span className={isRTL ? "block" : "hidden"}>ما يميز ريلوك</span>
+              <span className={isRTL ? "hidden" : "block"}>The Velmora Difference</span>
+              <span className={isRTL ? "block" : "hidden"}>ما يميز فيلمورا</span>
             </h2>
             <p className="text-lg text-[#6B5B54] leading-relaxed">
               <span className={isRTL ? "hidden" : "block"}>
-                Six reasons why 1,822+ women trust us with their most important asset — their hair.
+                Six things that shape every visit, from first consultation to final finish.
               </span>
               <span className={isRTL ? "block" : "hidden"}>
-                ستة أسباب تجعل أكثر من ١٨٢٢ امرأة تثق بنا بأغلى ما تملك — شعرها.
+                ستة أمور تميز كل زيارة، من الاستشارة الأولى حتى اللمسة الأخيرة.
               </span>
             </p>
           </motion.div>
@@ -702,22 +628,22 @@ export default function Home() {
                 num: "02",
                 en: "Color Mastery",
                 ar: "إتقان الألوان",
-                enDesc: "Hanaa's highlight expertise works on hair other salons refuse. Dark hair, resistant grays — we handle it all with confidence.",
-                arDesc: "خبرة هناء في الهايلايت تعمل على شعر ترفضه صالونات أخرى. الشعر الداكن، الشيب المقاوم — نتعامل مع كل شيء بثقة.",
+                enDesc: "Highlight techniques for every hair type. Dark hair, resistant grays — we handle it all with confidence.",
+                arDesc: "تقنيات هايلايت لجميع أنواع الشعر. الشعر الداكن، الشيب المقاوم — نتعامل مع كل شيء بثقة.",
               },
               {
                 num: "03",
                 en: "Silk-Soft Technique",
                 ar: "تقنية كالحرير",
-                enDesc: "Madam Hosnaa's hands are described as \"working like silk.\" A gentle touch that delivers powerful, lasting results.",
-                arDesc: "يدا مدام حسناء توصفان بأنهما \"تعملان كالحرير\". لمسة ناعمة تُقدم نتائج قوية ودائمة.",
+                enDesc: "A gentle touch that delivers powerful, lasting results.",
+                arDesc: "لمسة ناعمة تُقدم نتائج قوية ودائمة.",
               },
               {
                 num: "04",
                 en: "Precision Booking",
                 ar: "حجز دقيق",
-                enDesc: "Amira, our appointment coordinator, calls to confirm every detail. Your time is respected — no waiting, no rushing.",
-                arDesc: "أميرة، منسقة المواعيد لدينا، تتصل للتأكد من كل التفاصيل. وقتك محترم — لا انتظار، لا استعجال.",
+                enDesc: "Our appointment coordinator calls to confirm every detail. Your time is respected — no waiting, no rushing.",
+                arDesc: "منسقة المواعيد لدينا تتصل للتأكد من كل التفاصيل. وقتك محترم — لا انتظار، لا استعجال.",
               },
               {
                 num: "05",
@@ -728,10 +654,10 @@ export default function Home() {
               },
               {
                 num: "06",
-                en: "4.7★ Consistency",
-                ar: "اتساق ٤.٧★",
-                enDesc: "With 1,822 reviews and counting, our reputation is built on delivering excellence — every single visit.",
-                arDesc: "مع ١٨٢٢ تقييم ويزيد، سمعتنا مبنية على تقديم التميز — في كل زيارة.",
+                en: "Consistent Care",
+                ar: "عناية ثابتة",
+                enDesc: "The same attention to detail at every appointment — every single visit.",
+                arDesc: "نفس الاهتمام بالتفاصيل في كل موعد — في كل زيارة.",
               },
             ].map((item, i) => (
               <motion.div
@@ -759,7 +685,7 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-6">
           <motion.div {...fadeInUp} className="max-w-[640px] mx-auto text-center mb-16">
             <div className="inline-block text-[#C9A961] font-semibold text-sm uppercase tracking-[2px] mb-4">Gallery</div>
-            <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-tight mb-5">The Relook Atmosphere</h2>
+            <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-tight mb-5">The Velmora Atmosphere</h2>
             <p className="text-lg text-[rgba(255,255,255,0.7)] leading-relaxed">
               A glimpse into our world of beauty and relaxation.
             </p>
@@ -819,8 +745,8 @@ export default function Home() {
               <span className={isRTL ? "inline" : "hidden"}>رحلتك</span>
             </div>
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold text-[#2C1810] leading-tight mb-5">
-              <span className={isRTL ? "hidden" : "block"}>The Relook Experience</span>
-              <span className={isRTL ? "block" : "hidden"}>تجربة ريلوك</span>
+              <span className={isRTL ? "hidden" : "block"}>The Velmora Experience</span>
+              <span className={isRTL ? "block" : "hidden"}>تجربة فيلمورا</span>
             </h2>
             <p className="text-lg text-[#6B5B54] leading-relaxed">
               <span className={isRTL ? "hidden" : "block"}>Four simple steps to your most beautiful self.</span>
@@ -842,8 +768,8 @@ export default function Home() {
                   num: "1",
                   en: "Book",
                   ar: "احجزي",
-                  enDesc: "Call or WhatsApp us. Amira will confirm your appointment and discuss your desired look.",
-                  arDesc: "اتصلي أو ارسلي واتساب. أميرة ستؤكد موعدك وتناقش المظهر المرغوب.",
+                  enDesc: "Call or WhatsApp us. We will confirm your appointment and discuss your desired look.",
+                  arDesc: "اتصلي أو ارسلي واتساب. سنؤكد موعدك ونناقش المظهر المرغوب.",
                 },
                 {
                   num: "2",
@@ -892,12 +818,12 @@ export default function Home() {
           <motion.div {...fadeInUp} className="max-w-[640px] mx-auto text-center mb-16">
             <div className="inline-block text-[#C9A961] font-semibold text-sm uppercase tracking-[2px] mb-4">Testimonials</div>
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-tight mb-5">
-              <span className={isRTL ? "hidden" : "block"}>What Our Clients Say</span>
-              <span className={isRTL ? "block" : "hidden"}>ماذا تقول عملائنا</span>
+              <span className={isRTL ? "hidden" : "block"}>Client Reviews</span>
+              <span className={isRTL ? "block" : "hidden"}>آراء العميلات</span>
             </h2>
             <p className="text-lg text-[rgba(255,255,255,0.7)] leading-relaxed">
-              <span className={isRTL ? "hidden" : "block"}>Real reviews from real women who trust Salon Relook.</span>
-              <span className={isRTL ? "block" : "hidden"}>تقييمات حقيقية من نساء حقيقيات يثقن بصالون ريلوك.</span>
+              <span className={isRTL ? "hidden" : "block"}>Sample text showing how client reviews would appear.</span>
+              <span className={isRTL ? "block" : "hidden"}>نص تجريبي يوضح كيف ستظهر آراء العميلات.</span>
             </p>
           </motion.div>
 
@@ -910,37 +836,31 @@ export default function Home() {
           >
             {[
               {
-                textEn:
-                  "\"The best! Hanaa did the best highlights for me when other salons refused to do it as my hair is so dark. Sameera is great in blow drying. And their Turkish coffee is delicious. Very nice staff from first step into the place.\"",
-                textAr:
-                  "\"الأفضل! هناء عملت لي أفضل هايلايت بينما رفضت صالونات أخرى بسبب سواد شعري. سميرة رائعة في التسريح. والقهوة التركية لذيذة. طاقم رائع من أول خطوة.\"",
-                nameEn: "Reem A.",
-                nameAr: "ريم أ.",
-                roleEn: "Local Guide · 134 Reviews",
-                roleAr: "مرشدة محلية · ١٣٤ تقييم",
-                initials: "RA",
+                textEn: "Sample review text. A client's comment about their color appointment would go here.",
+                textAr: "نص تجريبي. يظهر هنا تعليق العميلة عن موعد الصبغة.",
+                nameEn: "Client name",
+                nameAr: "اسم العميلة",
+                roleEn: "Placeholder",
+                roleAr: "نموذج",
+                initials: "A",
               },
               {
-                textEn:
-                  "\"A wonderful salon, I visit them continuously. A cheerful, cooperative team with beautiful souls. 'Madam' Hosnaa is an artist and her hands work like silk, mashallah. If you want colors... she is the one.\"",
-                textAr:
-                  "\"صالون رائع جداً، أزورهم باستمرار. طاقم بشوش ومتعاون وأرواحهم جميلة. 'مدام' حسناء فنانة ويدها تتلف بحرير ما شاء الله. اللي تبغى الألوان... هي الصح.\"",
-                nameEn: "Aber F.",
-                nameAr: "عابر ف.",
-                roleEn: "5 Reviews · Regular Client",
-                roleAr: "٥ تقييمات · عميلة دائمة",
-                initials: "AF",
+                textEn: "Sample review text. A client's comment about a treatment or styling visit would go here.",
+                textAr: "نص تجريبي. يظهر هنا تعليق العميلة عن العلاج أو التسريحة.",
+                nameEn: "Client name",
+                nameAr: "اسم العميلة",
+                roleEn: "Placeholder",
+                roleAr: "نموذج",
+                initials: "B",
               },
               {
-                textEn:
-                  "\"This is not my first experience with Salon Relook — honestly, peak in taste and precision with appointments. Thank you to the appointment coordinator Amira, a person of taste who called to ask about my preferred time.\"",
-                textAr:
-                  "\"هذه مو أول تجربة لي مع صالون ريلوك — صراحة قمة بالذوق والدقة بالموعد. شكراً لمنسقة المواعيد أميرة، إنسانة ذوق اتصلت عشان تسألني عن الموعد اللي أبيه.\"",
-                nameEn: "Nouf A.",
-                nameAr: "نوف أ.",
-                roleEn: "8 Reviews · 3 Photos",
-                roleAr: "٨ تقييمات · ٣ صور",
-                initials: "NA",
+                textEn: "Sample review text. A client's comment about booking and service would go here.",
+                textAr: "نص تجريبي. يظهر هنا تعليق العميلة عن الحجز والخدمة.",
+                nameEn: "Client name",
+                nameAr: "اسم العميلة",
+                roleEn: "Placeholder",
+                roleAr: "نموذج",
+                initials: "C",
               },
             ].map((t, i) => (
               <motion.div
@@ -974,8 +894,8 @@ export default function Home() {
                 </div>
                 <div className="inline-flex items-center gap-1 bg-[rgba(201,169,97,0.15)] text-[#C9A961] px-2.5 py-1 rounded-full text-xs font-semibold">
                   <Check className="w-3 h-3" />
-                  <span className={isRTL ? "hidden" : "inline"}>Verified Visit</span>
-                  <span className={isRTL ? "inline" : "hidden"}>زيارة موثقة</span>
+                  <span className={isRTL ? "hidden" : "inline"}>Sample</span>
+                  <span className={isRTL ? "inline" : "hidden"}>نموذج</span>
                 </div>
               </motion.div>
             ))}
@@ -1023,25 +943,25 @@ export default function Home() {
                 qEn: "How do I book an appointment?",
                 qAr: "كيف أحجز موعداً؟",
                 aEn:
-                  "You can book by calling us directly at +966 50 488 8945 or via WhatsApp at the same number. Our coordinator Amira will confirm your preferred date and time, and discuss your service needs to ensure we allocate the right amount of time for your visit.",
+                  "You can book by calling us directly at ⁦+966 5X XXX XXXX⁩ or via WhatsApp at the same number. Our coordinator will confirm your preferred date and time, and discuss your service needs to ensure we allocate the right amount of time for your visit.",
                 aAr:
-                  "يمكنك الحجز بالاتصال المباشر على +٩٦٦ ٥٠ ٤٨٨ ٨٩٤٥ أو عبر الواتساب على نفس الرقم. منسقتنا أميرة ستؤكد التاريخ والوقت المفضل، وتناقش احتياجات خدمتك لضمان تخصيص الوقت المناسب لزيارتك.",
+                  "يمكنك الحجز بالاتصال المباشر على ⁦+966 5X XXX XXXX⁩ أو عبر الواتساب على نفس الرقم. منسقتنا ستؤكد التاريخ والوقت المفضل، وتناقش احتياجات خدمتك لضمان تخصيص الوقت المناسب لزيارتك.",
               },
               {
                 qEn: "Do you specialize in dark hair coloring?",
                 qAr: "هل تتخصصون في صبغ الشعر الداكن؟",
                 aEn:
-                  "Yes! Hanaa, our color specialist, is renowned for achieving beautiful highlights and color transformations on dark hair that other salons often refuse. We use advanced techniques and premium products specifically chosen for dark and resistant hair types.",
+                  "Yes! Our color specialists work with highlights and color transformations on dark hair. We use advanced techniques and premium products specifically chosen for dark and resistant hair types.",
                 aAr:
-                  "نعم! هناء، متخصصة الألوان لدينا، مشهورة بتحقيق هايلايت جميلة وتحولات لونية على الشعر الداكن الذي غالباً ما ترفضه صالونات أخرى. نستخدم تقنيات متقدمة ومنتجات فاخرة مختارة خصيصاً للشعر الداكن والمقاوم.",
+                  "نعم! متخصصات الألوان لدينا يقدمن الهايلايت والتحولات اللونية للشعر الداكن. نستخدم تقنيات متقدمة ومنتجات فاخرة مختارة خصيصاً للشعر الداكن والمقاوم.",
               },
               {
                 qEn: "Where are you located?",
                 qAr: "أين تقعون؟",
                 aEn:
-                  "We are located in Al Khayat Center 2, Yahya al Mushairyqui Street, Al Andalus District, Jeddah 23321, Saudi Arabia. We are easily accessible with ample parking available in the center.",
+                  "This is a concept demo, so there is no real location. A live site would show the salon's address and parking details here.",
                 aAr:
-                  "نقع في مركز الخياط ٢، شارع يحيى المشيريقي، حي الأندلس، جدة ٢٣٣٢١، المملكة العربية السعودية. سهل الوصول إلينا مع موقف سيارات واسع متوفر في المركز.",
+                  "هذا موقع تجريبي ولا يوجد عنوان حقيقي. سيعرض الموقع الفعلي عنوان الصالون ومعلومات المواقف هنا.",
               },
               {
                 qEn: "What services do you offer?",
@@ -1099,20 +1019,20 @@ export default function Home() {
               <span className={isRTL ? "inline" : "hidden"}>موقعنا</span>
             </div>
             <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold text-[#2C1810] leading-tight mb-5">
-              <span className={isRTL ? "hidden" : "block"}>Visit Salon Relook</span>
-              <span className={isRTL ? "block" : "hidden"}>زوري صالون ريلوك</span>
+              <span className={isRTL ? "hidden" : "block"}>Visit Velmora Salon</span>
+              <span className={isRTL ? "block" : "hidden"}>زوري صالون فيلمورا</span>
             </h2>
             <p className="text-lg text-[#6B5B54] leading-relaxed">
-              <span className={isRTL ? "hidden" : "block"}>Located in the heart of Al Andalus, Jeddah.</span>
-              <span className={isRTL ? "block" : "hidden"}>يقع في قلب حي الأندلس بجدة.</span>
+              <span className={isRTL ? "hidden" : "block"}>Located in the heart of Jeddah.</span>
+              <span className={isRTL ? "block" : "hidden"}>يقع في قلب جدة.</span>
             </p>
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div {...fadeInUp}>
               <h3 className="text-2xl font-bold mb-6">
-                <span className={isRTL ? "hidden" : "inline"}>Salon Relook</span>
-                <span className={isRTL ? "inline" : "hidden"}>صالون ريلوك</span>
+                <span className={isRTL ? "hidden" : "inline"}>Velmora Salon</span>
+                <span className={isRTL ? "inline" : "hidden"}>صالون فيلمورا</span>
               </h3>
 
               {[
@@ -1120,15 +1040,15 @@ export default function Home() {
                   icon: MapPin,
                   enLabel: "Address",
                   arLabel: "العنوان",
-                  enValue: "Al Khayat Center 2, Yahya al Mushairyqui, Al Andalus, Jeddah 23321, Saudi Arabia",
-                  arValue: "مركز الخياط ٢، يحيى المشيريقي، الأندلس، جدة ٢٣٣٢١، المملكة العربية السعودية",
+                  enValue: "Sample address, Jeddah, Saudi Arabia",
+                  arValue: "عنوان تجريبي، جدة، المملكة العربية السعودية",
                 },
                 {
                   icon: Phone,
                   enLabel: "Phone",
                   arLabel: "الهاتف",
-                  enValue: "+966 50 488 8945",
-                  arValue: "+٩٦٦ ٥٠ ٤٨٨ ٨٩٤٥",
+                  enValue: "⁦+966 5X XXX XXXX⁩",
+                  arValue: "⁦+966 5X XXX XXXX⁩",
                 },
                 {
                   icon: Clock,
@@ -1136,13 +1056,6 @@ export default function Home() {
                   arLabel: "الساعات",
                   enValue: "Tue - Sat: 1:00 PM - 10:00 PM\nSun - Mon: Closed",
                   arValue: "الثلاثاء - السبت: ١ ظ - ١٠ م\nالأحد - الإثنين: مغلق",
-                },
-                {
-                  icon: MapPinned,
-                  enLabel: "Plus Code",
-                  arLabel: "الرمز",
-                  enValue: "G4XX+7X Al Andalus, Jeddah",
-                  arValue: "G4XX+7X Al Andalus, Jeddah",
                 },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-4 mb-5">
@@ -1164,16 +1077,10 @@ export default function Home() {
             </motion.div>
 
             <motion.div {...fadeInUp} transition={{ ...fadeInUp.transition, delay: 0.2 }} className="rounded-[24px] overflow-hidden shadow-[0_12px_40px_rgba(44,24,16,0.12)] h-[400px] bg-[#242424]">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3710.0!2d39.1728!3d21.5433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDMyJzM1LjkiTiAzOcKwMTAnMjIuMSJF!5e0!3m2!1sen!2ssa!4v1600000000000!5m2!1sen!2ssa"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Salon Relook Location"
-              />
+              <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-center text-white px-6">
+                <MapPin className="w-10 h-10 text-[#B76E79]" />
+                <span>{isRTL ? "تظهر هنا خريطة الموقع" : "The location map goes here"}</span>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -1317,9 +1224,7 @@ export default function Home() {
 
             <motion.div {...fadeInUp} transition={{ ...fadeInUp.transition, delay: 0.2 }} className="flex flex-col gap-6">
               <a
-                href="https://wa.me/966504888945"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#contact"
                 className={`group flex items-center gap-5 bg-[#242424] p-7 rounded-[24px] border border-[#3A3A3A] hover:border-[#B76E79] transition-all duration-400 no-underline text-white ${
                   isRTL ? "hover:-translate-x-2" : "hover:translate-x-2"
                 }`}
@@ -1334,12 +1239,12 @@ export default function Home() {
                   </strong>
                   <span className="text-[rgba(255,255,255,0.6)] text-sm">
                     <span className={isRTL ? "hidden" : "inline"}>
-                      +966 50 488 8945
+                      ⁦+966 5X XXX XXXX⁩
                       <br />
                       Fastest response time
                     </span>
                     <span className={isRTL ? "inline" : "hidden"}>
-                      +٩٦٦ ٥٠ ٤٨٨ ٨٩٤٥
+                      ⁦+966 5X XXX XXXX⁩
                       <br />
                       أسرع وقت للرد
                     </span>
@@ -1348,7 +1253,7 @@ export default function Home() {
               </a>
 
               <a
-                href="tel:+966504888945"
+                href="#contact"
                 className={`group flex items-center gap-5 bg-[#242424] p-7 rounded-[24px] border border-[#3A3A3A] hover:border-[#B76E79] transition-all duration-400 no-underline text-white ${
                   isRTL ? "hover:-translate-x-2" : "hover:translate-x-2"
                 }`}
@@ -1363,14 +1268,14 @@ export default function Home() {
                   </strong>
                   <span className="text-[rgba(255,255,255,0.6)] text-sm">
                     <span className={isRTL ? "hidden" : "inline"}>
-                      +966 50 488 8945
+                      ⁦+966 5X XXX XXXX⁩
                       <br />
-                      Speak with Amira directly
+                      Speak with our coordinator
                     </span>
                     <span className={isRTL ? "inline" : "hidden"}>
-                      +٩٦٦ ٥٠ ٤٨٨ ٨٩٤٥
+                      ⁦+966 5X XXX XXXX⁩
                       <br />
-                      تحدثي مع أميرة مباشرة
+                      تحدثي مع منسقة المواعيد
                     </span>
                   </span>
                 </div>
@@ -1412,26 +1317,24 @@ export default function Home() {
             <span className={isRTL ? "hidden" : "block"}>
               Your Hair Deserves
               <br />
-              the Relook Experience
+              the Velmora Experience
             </span>
             <span className={isRTL ? "block" : "hidden"}>
               شعرك يستحق
               <br />
-              تجربة ريلوك
+              تجربة فيلمورا
             </span>
           </h2>
           <p className="text-xl opacity-90 max-w-[600px] mx-auto mb-10">
             <span className={isRTL ? "hidden" : "inline"}>
-              Join 1,822+ women who have discovered their most beautiful selves at Jeddah&apos;s premier luxury salon.
+              Tell us the look you have in mind and we will plan the visit around it.
             </span>
             <span className={isRTL ? "inline" : "hidden"}>
-              انضمي لأكثر من ١٨٢٢ امرأة اكتشفن أجمل نسخة من أنفسهن في صالون جدة الفاخر.
+              أخبرينا بالمظهر الذي تتمنينه وسنخطط الزيارة حوله.
             </span>
           </p>
           <a
-            href="https://wa.me/966504888945"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
             className="inline-flex items-center gap-2 bg-white text-[#B76E79] px-11 py-5 rounded-full font-bold text-lg shadow-[0_8px_30px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.3)] hover:-translate-y-1 transition-all duration-400 no-underline"
           >
             <span className={isRTL ? "hidden" : "inline"}>Book Your Appointment</span>
@@ -1447,10 +1350,10 @@ export default function Home() {
             <div className="lg:col-span-1">
               <a href="#" className="flex items-center gap-2 no-underline text-white mb-5">
                 <div className="w-10 h-10 bg-gradient-to-br from-[#B76E79] to-[#8E4A55] rounded-xl flex items-center justify-center text-white text-xl font-bold">
-                  R
+                  V
                 </div>
-                <span className={`text-2xl font-bold tracking-tight ${isRTL ? "hidden" : "inline"}`}>Salon Relook</span>
-                <span className={`text-2xl font-bold tracking-tight ${isRTL ? "inline" : "hidden"}`}>صالون ريلوك</span>
+                <span className={`text-2xl font-bold tracking-tight ${isRTL ? "hidden" : "inline"}`}>Velmora Salon</span>
+                <span className={`text-2xl font-bold tracking-tight ${isRTL ? "inline" : "hidden"}`}>صالون فيلمورا</span>
               </a>
               <p className="leading-relaxed text-[0.95rem] mb-6">
                 <span className={isRTL ? "hidden" : "inline"}>
@@ -1536,25 +1439,25 @@ export default function Home() {
               </h4>
               <ul className="list-none space-y-3">
                 <li>
-                  <a href="tel:+966504888945" className="text-[rgba(255,255,255,0.6)] hover:text-[#B76E79] transition-colors duration-300 text-sm no-underline">
-                    +966 50 488 8945
+                  <a href="#contact" className="text-[rgba(255,255,255,0.6)] hover:text-[#B76E79] transition-colors duration-300 text-sm no-underline">
+                    ⁦+966 5X XXX XXXX⁩
                   </a>
                 </li>
                 <li>
-                  <a href="https://wa.me/966504888945" className="text-[rgba(255,255,255,0.6)] hover:text-[#B76E79] transition-colors duration-300 text-sm no-underline">
+                  <a href="#contact" className="text-[rgba(255,255,255,0.6)] hover:text-[#B76E79] transition-colors duration-300 text-sm no-underline">
                     WhatsApp
                   </a>
                 </li>
                 <li>
                   <span className="text-[rgba(255,255,255,0.6)] text-sm">
-                    <span className={isRTL ? "hidden" : "inline"}>Al Khayat Center 2, Al Andalus</span>
-                    <span className={isRTL ? "inline" : "hidden"}>مركز الخياط ٢، الأندلس</span>
+                    <span className={isRTL ? "hidden" : "inline"}>Sample address</span>
+                    <span className={isRTL ? "inline" : "hidden"}>عنوان تجريبي</span>
                   </span>
                 </li>
                 <li>
                   <span className="text-[rgba(255,255,255,0.6)] text-sm">
-                    <span className={isRTL ? "hidden" : "inline"}>Jeddah 23321, Saudi Arabia</span>
-                    <span className={isRTL ? "inline" : "hidden"}>جدة ٢٣٣٢١، السعودية</span>
+                    <span className={isRTL ? "hidden" : "inline"}>Jeddah, Saudi Arabia</span>
+                    <span className={isRTL ? "inline" : "hidden"}>جدة، السعودية</span>
                   </span>
                 </li>
               </ul>
@@ -1563,8 +1466,8 @@ export default function Home() {
 
           <div className="border-t border-[rgba(255,255,255,0.08)] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <span>
-              <span className={isRTL ? "hidden" : "inline"}>© 2026 Salon Relook. All rights reserved. Women-owned business.</span>
-              <span className={isRTL ? "inline" : "hidden"}>© ٢٠٢٦ صالون ريلوك. جميع الحقوق محفوظة. مؤسسة مملوكة للنساء.</span>
+              <span className={isRTL ? "hidden" : "inline"}>© 2026 Velmora Salon. All rights reserved. Women-owned business. Concept demo by Hatem Mohamed.</span>
+              <span className={isRTL ? "inline" : "hidden"}>© ٢٠٢٦ صالون فيلمورا. جميع الحقوق محفوظة. مؤسسة مملوكة للنساء. موقع تجريبي من تصميم حاتم محمد.</span>
             </span>
             <a href="#" className="text-[rgba(255,255,255,0.5)] hover:text-[#B76E79] transition-colors no-underline">
               <span className={isRTL ? "hidden" : "inline"}>Privacy Policy</span>
